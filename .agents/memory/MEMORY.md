@@ -1,0 +1,1 @@
+- [MT Statement Import Engine](mt-statement-import.md) — offline MT4/MT5 parser; new Trade fields are optional (v17); MT5 has duplicate col names handled by occurrence index.

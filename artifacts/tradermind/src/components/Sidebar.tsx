@@ -106,7 +106,8 @@ export function Sidebar() {
       title: 'داده‌ها',
       items: [
         { href: "/search", icon: Search, label: 'جستجوی جهانی' },
-        { href: "/import", icon: FileInput, label: 'وارد کردن داده' },
+        { href: "/statement-import", icon: FileInput, label: 'ایمپورت Statement MT' },
+        { href: "/import", icon: FileInput, label: 'وارد کردن داده (CSV)' },
         { href: "/data-quality", icon: ShieldCheck, label: 'کیفیت داده' },
       ],
     },

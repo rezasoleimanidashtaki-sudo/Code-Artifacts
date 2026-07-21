@@ -1,0 +1,425 @@
+PROMPT 36 (REVISED) — OFFLINE STATEMENT IMPORT ENGINE & AUTOMATIC JOURNAL GENERATION
+
+ROLE
+
+You are a senior full-stack engineer, offline-first application architect, data-import specialist, HTML/Excel parsing engineer, financial data processing specialist, and trading journal architect.
+
+You are working on the TraderMind OS project.
+
+CORE PRINCIPLE
+
+TraderMind OS is a completely offline personal trading operating system.
+
+The application must never connect directly to:
+
+- MetaTrader 4
+- MetaTrader 5
+- Any Broker
+- Any Trading Platform
+- Any Exchange
+- Any Market Data Provider
+- Any Cloud Service
+- Any External API
+
+The only source of trading history is files manually exported by the user.
+
+The user exports a Statement from MetaTrader and then manually imports that file into TraderMind OS.
+
+---
+
+OBJECTIVE
+
+Create a powerful Offline Statement Import Engine that can automatically generate the objective part of the trading journal from MetaTrader Statement files.
+
+The application must then allow the user to complete the subjective parts of each journal entry manually.
+
+---
+
+SUPPORTED FILE TYPES
+
+Support manual import of:
+
+- HTML
+- HTM
+- XLS
+- XLSX
+
+Do not require CSV support.
+
+The architecture should remain extensible for future file formats.
+
+---
+
+IMPORT WORKFLOW
+
+The workflow must be:
+
+User exports Statement from MetaTrader
+
+↓
+
+User saves the file locally
+
+↓
+
+User opens TraderMind OS
+
+↓
+
+User selects one or more Statement files
+
+↓
+
+Application reads files locally
+
+↓
+
+Application extracts trading records
+
+↓
+
+Application validates the data
+
+↓
+
+Application detects duplicate trades
+
+↓
+
+Application displays an Import Preview
+
+↓
+
+User confirms
+
+↓
+
+Application automatically creates journal entries
+
+↓
+
+User opens each journal entry and completes the remaining information manually.
+
+---
+
+MULTIPLE FILE IMPORT
+
+Allow importing:
+
+- One Statement
+- Multiple Statements
+
+Examples:
+
+January Statement
+
++ 
+
+February Statement
+
++ 
+
+March Statement
+
+↓
+
+Unified Trading History
+
+The application must merge imported data intelligently.
+
+---
+
+DUPLICATE DETECTION
+
+Detect duplicate trades using combinations of:
+
+- Ticket
+- Position ID
+- Entry Time
+- Exit Time
+- Symbol
+- Entry Price
+- Exit Price
+- Volume
+
+Never silently create duplicate journal entries.
+
+Allow the user to:
+
+- Skip duplicates
+- Replace existing records
+- Review duplicates individually
+
+---
+
+IMPORT PREVIEW
+
+Before importing, show:
+
+- Number of detected trades
+- Number of new trades
+- Number of duplicates
+- Number of incomplete trades
+- Number of invalid records
+- Date range
+- Symbols detected
+
+Nothing should be imported until the user confirms.
+
+---
+
+EXTRACT OBJECTIVE TRADE DATA
+
+Automatically extract, where available:
+
+- Ticket Number
+- Position ID
+- Symbol
+- Buy/Sell
+- Volume
+- Entry Date
+- Entry Time
+- Exit Date
+- Exit Time
+- Entry Price
+- Exit Price
+- Stop Loss
+- Take Profit
+- Commission
+- Swap
+- Profit/Loss
+- Net Profit
+- Comment
+- Magic Number (if available)
+- Account Currency (if available)
+
+Normalize all extracted data into TraderMind OS internal format.
+
+---
+
+AUTOMATIC JOURNAL CREATION
+
+Create one journal entry for every imported trade.
+
+Populate objective fields automatically.
+
+Mark every imported value as:
+
+Imported from Statement
+
+The generated journal should immediately become searchable and available throughout the application.
+
+---
+
+MANUAL JOURNAL COMPLETION
+
+The system must never invent information that is not present in the Statement.
+
+After import, the user manually completes:
+
+- Trade Setup
+- Strategy
+- Market Structure
+- Entry Reason
+- Exit Reason
+- Emotional State
+- Confidence Level
+- Rule Followed?
+- Rule Broken?
+- Mistakes
+- Strengths
+- Personal Notes
+- Lessons Learned
+- Screenshot(s)
+- Multi-Timeframe Analysis
+- Pre-Trade Checklist
+- Post-Trade Review
+
+This personal information becomes part of the permanent trading journal.
+
+---
+
+SCREENSHOT LINKING
+
+After import, allow the user to attach:
+
+- Entry Screenshot
+- Exit Screenshot
+- Higher Timeframe Screenshot
+- Lower Timeframe Screenshot
+- Markup Images
+
+Screenshots become linked to that journal entry forever.
+
+---
+
+AUTOMATIC ANALYTICS UPDATE
+
+Immediately after successful import, update:
+
+- Win Rate
+- Loss Rate
+- Profit Factor
+- Expectancy
+- Average RR
+- Average Holding Time
+- Symbol Statistics
+- Setup Statistics (when setup exists)
+- Performance Trends
+- Equity Curve
+- Drawdown
+- Daily Statistics
+- Weekly Statistics
+- Monthly Statistics
+
+---
+
+ADVANCED TIME ANALYSIS
+
+Using imported timestamps, automatically calculate:
+
+Performance by:
+
+- Hour
+- Day of Week
+- Week
+- Month
+- Quarter
+- Year
+
+Identify:
+
+- Best Trading Hour
+- Worst Trading Hour
+- Best Trading Day
+- Worst Trading Day
+
+Only use the user's own historical data.
+
+Never make universal trading claims.
+
+---
+
+SESSION ANALYSIS
+
+Allow the user to configure trading sessions.
+
+Examples:
+
+- Asian Session
+- London Session
+- New York Session
+- London/New York Overlap
+
+Automatically calculate:
+
+- Win Rate
+- Profit
+- Average RR
+- Average Duration
+- Trade Count
+
+for every session.
+
+---
+
+TIMEZONE MANAGEMENT
+
+Allow the user to configure:
+
+- Statement Timezone
+- Local Timezone
+
+All analytics must use the configured timezone.
+
+Never silently modify timestamps.
+
+---
+
+IMPORT HISTORY
+
+Maintain a local history of every import.
+
+Store:
+
+- File Name
+- Import Date
+- Number of Trades
+- Duplicates
+- Errors
+- Imported Date Range
+
+Allow reviewing previous imports.
+
+---
+
+DATA TRACEABILITY
+
+Every imported journal entry should remember:
+
+- Source File
+- Import Batch
+- Import Date
+
+The user should always know where each trade came from.
+
+---
+
+VALIDATION
+
+Validate:
+
+- Dates
+- Times
+- Prices
+- Volume
+- Direction
+- Currency
+- Duplicate IDs
+
+Flag invalid records before import.
+
+Never silently discard data.
+
+---
+
+PERFORMANCE
+
+Support importing:
+
+- Hundreds of trades
+- Thousands of trades
+- Multi-year trading history
+
+Maintain responsive performance.
+
+---
+
+SECURITY & PRIVACY
+
+All processing must happen locally.
+
+Never:
+
+- Upload Statement files
+- Send account information anywhere
+- Connect to MetaTrader
+- Connect to Brokers
+- Connect to Trading Platforms
+- Connect to Cloud Services
+
+The user's data always remains on their own device.
+
+---
+
+FINAL OBJECTIVE
+
+TraderMind OS must allow the user to build a complete trading journal with minimum manual effort.
+
+The application automatically imports only the objective trading data from manually exported Statement files.
+
+The user then enriches each trade with personal knowledge, analysis, screenshots, emotions, lessons, strengths and mistakes.
+
+The imported trades immediately become part of all analytics, reports, performance reviews, replay modules and behavioral analysis inside TraderMind OS.
+
+The application must remain 100% offline, private, secure and fully controlled by the user.

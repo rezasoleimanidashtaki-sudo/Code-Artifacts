@@ -36,6 +36,10 @@ export const tradeService = {
       slMoved: null, tpMoved: null, partialClose: null, addedToPosition: null,
       reducedPosition: null, manualExit: null, managementReason: null,
       mtfAnalysis: null,
+      // Prompt 36 — MT import fields
+      ticket: null, positionId: null, commission: null, swap: null,
+      magicNumber: null, accountCurrency: null,
+      importBatchId: null, importSourceFile: null, importedAt: null, isImported: false,
       ...data, id,
     };
     await db.trades.add(trade);

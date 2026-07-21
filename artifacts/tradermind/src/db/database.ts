@@ -116,6 +116,40 @@ export interface Trade {
   managementReason: string | null;
   // Multi-timeframe analysis (JSON MTFAnalysis)
   mtfAnalysis: string | null;
+  // ── Prompt 36 — MT Statement Import fields (optional for backward compat) ─
+  ticket?: string | null;           // MetaTrader ticket number
+  positionId?: string | null;       // MT5 position ID
+  commission?: number | null;       // broker commission (separate from fees)
+  swap?: number | null;             // overnight swap charge
+  magicNumber?: string | null;      // EA magic number
+  accountCurrency?: string | null;  // account currency from statement
+  importBatchId?: string | null;    // which import batch this came from
+  importSourceFile?: string | null; // original filename
+  importedAt?: number | null;       // timestamp when imported
+  isImported?: boolean;             // true = imported from MT statement
+}
+
+/** ── Import Batch (Prompt 36 — Statement Import History) ─────────────────── */
+export type StatementFormat = 'html' | 'htm' | 'xls' | 'xlsx';
+
+export interface ImportBatch {
+  id: string;
+  fileName: string;
+  format: StatementFormat;
+  importedAt: number;
+  tradeCount: number;       // total trades detected in file
+  newTrades: number;        // successfully imported as new
+  duplicates: number;       // duplicate trades detected
+  replaced: number;         // duplicates replaced
+  skipped: number;          // skipped (invalid / duplicate)
+  errorCount: number;       // parse/validation errors
+  dateRangeStart: number | null;
+  dateRangeEnd: number | null;
+  symbols: string;          // JSON string[]
+  accountCurrency: string | null;
+  accountName: string | null;
+  statementTimezone: string | null;
+  notes: string | null;
 }
 
 /** ── Multi-Timeframe Analysis ─────────────────────────────────────── */
@@ -820,6 +854,8 @@ class TraderMindDB extends Dexie {
   // Prompt 26 — Knowledge Base
   preTradeChecklists!: Table<PreTradeChecklist>;
   dailyFocus!: Table<DailyFocus>;
+  // Prompt 36 — Statement Import
+  importBatches!: Table<ImportBatch>;
 
   constructor() {
     super('TraderMindDB');
@@ -1041,6 +1077,45 @@ class TraderMindDB extends Dexie {
       performanceReviews: 'id, periodKey, periodType, createdAt',
       preTradeChecklists: 'id, isDefault, contextSymbol, contextSession, contextSetup, createdAt',
       dailyFocus: 'id, date, createdAt',
+    });
+
+    // نسخه ۱۷: Prompt 36 — MT Statement Import Engine
+    const v17stores = {
+      ...baseStores,
+      symbolProfiles: 'id, symbol, assetClass',
+      learningAuditTrail: 'id, tradeId, type, createdAt',
+      profileSnapshots: 'id, createdAt',
+      profileCorrections: 'id, correctedAt',
+      knowledgeNotes: 'id, category, importance, source, status, isActive, isPinned, isRule, createdAt, updatedAt, lastReviewedAt',
+      knowledgeCategories: 'id, name, isDefault, createdAt',
+      replayDatasets: 'id, symbol, timeframe, type, sourceTradeId, createdAt',
+      replaySessions: 'id, mode, status, symbol, datasetId, sourceTradeId, playlistId, createdAt',
+      replayDecisions: 'id, sessionId, step, action, createdAt',
+      replayPlaylists: 'id, name, createdAt',
+      marketContextSessions: 'id, symbol, status, session, dayOfWeek, setupType, linkedTradeId, createdAt',
+      tradeEvents: 'id, tradeId, eventType, timestamp, createdAt',
+      tradeVersions: 'id, tradeId, changedAt',
+      riskProfiles: 'id',
+      riskViolations: 'id, tradeId, date, createdAt',
+      riskGroups: 'id, name, createdAt',
+      performanceReviews: 'id, periodKey, periodType, createdAt',
+      preTradeChecklists: 'id, isDefault, contextSymbol, contextSession, contextSetup, createdAt',
+      dailyFocus: 'id, date, createdAt',
+      importBatches: 'id, importedAt, format',
+    };
+    this.version(17).stores(v17stores).upgrade(tx => {
+      return tx.table('trades').toCollection().modify((trade: Trade) => {
+        if (trade.ticket === undefined) trade.ticket = null;
+        if (trade.positionId === undefined) trade.positionId = null;
+        if (trade.commission === undefined) trade.commission = null;
+        if (trade.swap === undefined) trade.swap = null;
+        if (trade.magicNumber === undefined) trade.magicNumber = null;
+        if (trade.accountCurrency === undefined) trade.accountCurrency = null;
+        if (trade.importBatchId === undefined) trade.importBatchId = null;
+        if (trade.importSourceFile === undefined) trade.importSourceFile = null;
+        if (trade.importedAt === undefined) trade.importedAt = null;
+        if (trade.isImported === undefined) trade.isImported = false;
+      });
     });
   }
 }

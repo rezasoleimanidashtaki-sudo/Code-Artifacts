@@ -39,6 +39,7 @@ const TradeReplay            = lazy(() => import('./pages/TradeReplay'));
 const MarketContextList      = lazy(() => import('./pages/MarketContextList'));
 const MarketContextSession   = lazy(() => import('./pages/MarketContextSession'));
 const DataImport             = lazy(() => import('./pages/DataImport'));
+const StatementImport        = lazy(() => import('./pages/StatementImport'));
 const DataQuality            = lazy(() => import('./pages/DataQuality'));
 const SearchPage             = lazy(() => import('./pages/Search'));
 const DevDiagnostics         = import.meta.env.DEV ? lazy(() => import('./pages/DevDiagnostics')) : null;
@@ -158,6 +159,7 @@ function Router() {
           <Route path="/symbols" component={SymbolsList} />
           <Route path="/symbols/:symbol" component={SymbolKnowledge} />
           <Route path="/import" component={DataImport} />
+          <Route path="/statement-import" component={StatementImport} />
           <Route path="/data-quality" component={DataQuality} />
           <Route path="/search" component={SearchPage} />
           <Route path="/performance" component={PerformanceDashboard} />
